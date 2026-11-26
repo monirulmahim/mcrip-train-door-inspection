@@ -18,12 +18,38 @@ MCRIP uses a **Husarion Panther** base, a **UR5e** arm, an **RPLidar** and an **
 
 Watch it live at `http://<robot-ip>:5000`.
 
+## What needs to be installed on the robot
+
+**On the robot's computer:**
+
+- **ROS 2**, the same distro your Panther and UR drivers support
+- **Husarion Panther ROS 2 driver**, which usually comes preinstalled on the Panther and must be running
+- **UR driver** and **RPLidar driver**:
+  ```bash
+  sudo apt install ros-$ROS_DISTRO-ur ros-$ROS_DISTRO-rplidar-ros
+  ```
+- **Python packages** (Ultralytics, RealSense, OpenCV, Flask, OpenVINO):
+  ```bash
+  pip install -r requirements.txt
+  ```
+- **LiDAR access:** add your user to the `dialout` group so the RPLidar's USB port can be opened:
+  ```bash
+  sudo usermod -aG dialout $USER
+  ```
+- **Optional:** `x11vnc` (`sudo apt install x11vnc`) to see the robot's desktop remotely
+
+**On the UR5e teach pendant:**
+
+- Install the **External Control URCap** and set it to point at the robot's computer.
+- Keep the arm reachable at `10.15.20.50`, or change the IP in `run.bash`.
+- Put the pendant in **remote control** and play the External Control program before each run.
+
+**Hardware:** plug the RealSense camera into a **USB 3** port, because USB 2 can't keep up with the colour stream.
+
 ## Running it
 
-You need ROS 2 sourced, the Panther driver running, and the UR pendant in remote control.
-
 ```bash
-pip install -r requirements.txt
+source /opt/ros/$ROS_DISTRO/setup.bash
 ./run.bash
 ```
 
@@ -41,7 +67,3 @@ models/              YOLO weights (v1-v3)
 tests/               standalone arm, base and LiDAR tests
 notes/problems.md    tuning notes
 ```
-
-## What's next
-
-Right now MCRIP knows one door. Next I want it to face a door it has never seen and still work out where to look.
