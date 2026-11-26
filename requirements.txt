@@ -1,0 +1,8 @@
+# rclpy comes from your ROS 2 install (source /opt/ros/<distro>/setup.bash),
+# so it isn't listed here.
+ultralytics
+pyrealsense2
+opencv-python
+numpy
+flask
+openvino>=2024.0.0,!=2025.0.0
