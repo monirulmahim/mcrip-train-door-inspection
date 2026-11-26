@@ -2,6 +2,8 @@
 
 > **A note before you start:** I uploaded this several months after the draft testing, so the code may not match the robot setup exactly as it was then. If you find any issues, please try to fix them, and if you can, let me know what you changed so the next person doesn't run into the same problem.
 
+I had the opportunity to work on MCRIP with the **Institute of Railway Research (IRR) at the University of Huddersfield**. My job was to connect everything into one system: the mobile platform, the robot arm, the LiDAR, the camera and the intelligent brain that decides what to do next.
+
 At 14:42:57 on 13 July 2026, my robot wrote one line into a spreadsheet: `missing_bolt, 0.78`. Nobody was at the keyboard. It had found the train door, driven up to it, looked closely at the bolts and noticed one wasn't there. This repository is how that line got there.
 
 ## What it does
